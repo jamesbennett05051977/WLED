@@ -1,0 +1,59 @@
+{
+  "name": "WLED - Sunset On",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 30 19 * * *"
+            }
+          ]
+        }
+      },
+      "id": "f1a1b2c3-0000-4000-8000-000000000001",
+      "name": "Daily at 19:30",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [260, 300]
+    },
+    {
+      "parameters": {
+        "url": "=http://{{$env.WLED_HOST}}/json/state",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"on\": true,\n  \"bri\": 160,\n  \"transition\": 20,\n  \"seg\": [{ \"id\": 0, \"fx\": 88, \"sx\": 128, \"ix\": 200, \"pal\": 35 }]\n}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": false
+            }
+          }
+        }
+      },
+      "id": "f1a1b2c3-0000-4000-8000-000000000002",
+      "name": "WLED: turn on sunset preset",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 300]
+    }
+  ],
+  "connections": {
+    "Daily at 19:30": {
+      "main": [
+        [
+          {
+            "node": "WLED: turn on sunset preset",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
